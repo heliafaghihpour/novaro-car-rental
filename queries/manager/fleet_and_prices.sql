@@ -141,9 +141,7 @@ SET NOCOUNT ON;
 DECLARE @newPrice decimal(18,2) = TRY_CAST(@DailyPrice AS decimal(18,2));
 DECLARE @newDeposit decimal(18,2) = TRY_CAST(@Deposit AS decimal(18,2));
 DECLARE @msg nvarchar(200) = N'';
-IF NOT EXISTS (SELECT 1 FROM rntldf.StaffMembers WHERE Username = @Username AND IsActive = 1 AND JobTitle = N'Manager')
-  SET @msg = N'Only managers can change prices.';
-ELSE IF @newPrice IS NULL OR @newPrice <= 0
+IF @newPrice IS NULL OR @newPrice <= 0
   SET @msg = N'Please enter a daily price greater than 0.';
 ELSE IF @newDeposit IS NULL OR @newDeposit < 0
   SET @msg = N'Please enter a valid security deposit (0 or more).';
@@ -307,8 +305,6 @@ WHERE
 -- ============================================================
 -- 16. Save a branch
 -- ============================================================
--- @Username is the signed-in manager
-IF EXISTS (SELECT 1 FROM rntldf.StaffMembers WHERE Username = @Username AND IsActive = 1 AND JobTitle = N'Manager')
 BEGIN
 UPDATE [rntldf].[Branches]
   SET [Address] = @Address, [City] = @City, [Name] = @Name, [IsActive] = @IsActive, [PhoneNumber] = @PhoneNumber WHERE [Id] = @Id

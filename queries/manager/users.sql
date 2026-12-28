@@ -11,10 +11,7 @@ DECLARE @newRole nvarchar(30) = LTRIM(RTRIM(ISNULL(@Role, N'')));
 DECLARE @brId uniqueidentifier = (SELECT TOP 1 Id FROM rntldf.Branches WHERE Name = @Branch);
 DECLARE @fullName nvarchar(200) = (SELECT TOP 1 NULLIF(LTRIM(RTRIM(CONCAT(FirstName, N' ', LastName))), N'') FROM dbo.KUser WHERE Username = @Username AND IsDeleted = 0);
 DECLARE @msg nvarchar(200) = N'';
--- @Username is the account being changed, @ManagerUsername is the signed-in manager
-IF NOT EXISTS (SELECT 1 FROM rntldf.StaffMembers WHERE Username = @ManagerUsername AND IsActive = 1 AND JobTitle = N'Manager')
-  SET @msg = N'Only managers can change roles.';
-ELSE IF NOT EXISTS (SELECT 1 FROM dbo.KUser WHERE Username = @Username AND IsDeleted = 0)
+IF NOT EXISTS (SELECT 1 FROM dbo.KUser WHERE Username = @Username AND IsDeleted = 0)
   SET @msg = N'This account does not exist.';
 ELSE IF @newRole = N'Customer'
 BEGIN
