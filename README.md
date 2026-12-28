@@ -53,6 +53,7 @@ stateDiagram-v2
 - **Late returns.** The first hour is free. After that, the suggested fee is one daily rate for each day started, and staff can change it.
 - **Final bill.** The remaining 60% plus any late, penalty and damage fees.
 - **Card details** are checked for format only and are not saved by these queries.
+- **Roles.** Kuika checks on the server that the user is a manager before it changes a role, price or branch. Many queries check the role again.
 
 ## Where to start reading
 
@@ -102,4 +103,4 @@ Kuika, Microsoft SQL Server (T-SQL)
 ## Authors
 
 - Helia Faghihpour
-- Teammate: name to be added
+- One teammate
