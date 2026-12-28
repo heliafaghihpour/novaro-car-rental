@@ -103,4 +103,4 @@ Kuika, Microsoft SQL Server (T-SQL)
 ## Authors
 
 - Helia Faghihpour
-- One teammate
+- Sasan Shafieimatanagh
